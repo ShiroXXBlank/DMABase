@@ -1,4 +1,4 @@
-﻿#include "Makcu.hpp"
+#include "Makcu.hpp"
 #include <iostream>
 
 bool c_Makcu::Initialize()
@@ -10,11 +10,25 @@ bool c_Makcu::Initialize()
     if (s_ComPort.empty())
         return false;
 
-    s_Handle = OpenSerial(s_ComPort, 115'200);
-    if (s_Handle == INVALID_HANDLE_VALUE)
-        return false;
-
-    return true;
+    for (DWORD baud : { 4'000'000u, 115'200u })
+    {
+        HANDLE port = OpenSerial(s_ComPort, baud);
+        if (port == INVALID_HANDLE_VALUE)
+            continue;
+        if (WriteString(port, "km.version()\r"))
+        {
+            const auto reply = ReadAvailable(port, 1500);
+            if (reply.find("km.MAKCU") != std::string::npos)
+            {
+                s_Handle = port;
+                std::wcout << s_ComPort << L" connected at " << baud << L" baud\n";
+                return true;
+            }
+        }
+        CloseHandle(port);
+    }
+    std::wcerr << s_ComPort << L" did not confirm MAKCU identity at either supported speed. Close other serial tools and check USB2.\n";
+    return false;
 }
 
 void c_Makcu::Shutdown()
@@ -127,7 +141,7 @@ bool c_Makcu::WriteString(HANDLE h, const std::string& s)
 std::string c_Makcu::ReadAvailable(HANDLE h, DWORD totalWaitMs)
 {
     std::string out;
-    DWORD start = GetTickCount64();
+    const ULONGLONG start = GetTickCount64();
 
     while ((GetTickCount64() - start) < totalWaitMs)
     {
