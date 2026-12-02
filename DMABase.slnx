@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="DMABase/DMABase.vcxproj" />
+  <Project Path="DMABase/DMABase.vcxproj" Id="853cd539-f8e8-4e7d-8993-c3ab7323ba88" />
 </Solution>

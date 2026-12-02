@@ -19,6 +19,12 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Deps\DMALibrary\DMALibrary.cpp" />
+    <ClCompile Include="Deps\DMALibrary\Memory\InputManager.cpp" />
+    <ClCompile Include="Deps\DMALibrary\Memory\Memory.cpp" />
+    <ClCompile Include="Deps\DMALibrary\Memory\Registry.cpp" />
+    <ClCompile Include="Deps\DMALibrary\Memory\Shellcode.cpp" />
+    <ClCompile Include="Deps\DMALibrary\pch.cpp" />
     <ClCompile Include="Deps\Imgui\backends\imgui_impl_dx11.cpp" />
     <ClCompile Include="Deps\Imgui\backends\imgui_impl_win32.cpp" />
     <ClCompile Include="Deps\Imgui\imgui.cpp" />
@@ -29,6 +35,15 @@
     <ClCompile Include="Src\main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Deps\DMALibrary\framework.h" />
+    <ClInclude Include="Deps\DMALibrary\libs\leechcore.h" />
+    <ClInclude Include="Deps\DMALibrary\libs\vmmdll.h" />
+    <ClInclude Include="Deps\DMALibrary\Memory\InputManager.h" />
+    <ClInclude Include="Deps\DMALibrary\Memory\Memory.h" />
+    <ClInclude Include="Deps\DMALibrary\Memory\Registry.h" />
+    <ClInclude Include="Deps\DMALibrary\Memory\Shellcode.h" />
+    <ClInclude Include="Deps\DMALibrary\nt\structs.h" />
+    <ClInclude Include="Deps\DMALibrary\pch.h" />
     <ClInclude Include="Deps\Imgui\backends\imgui_impl_dx11.h" />
     <ClInclude Include="Deps\Imgui\backends\imgui_impl_win32.h" />
     <ClInclude Include="Deps\Imgui\imconfig.h" />
@@ -38,17 +53,10 @@
     <ClInclude Include="Deps\Imgui\imstb_textedit.h" />
     <ClInclude Include="Deps\Imgui\imstb_truetype.h" />
     <ClInclude Include="Deps\MAKCU\Makcu.hpp" />
-    <ClInclude Include="Deps\MemProcFS\Include\leechcore.h" />
-    <ClInclude Include="Deps\MemProcFS\Include\vmmdll.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Deps\MemProcFS\Bin\FTD3XX.dll" />
-    <None Include="Deps\MemProcFS\Bin\leechcore.dll" />
-    <None Include="Deps\MemProcFS\Bin\vmm.dll" />
-  </ItemGroup>
-  <ItemGroup>
-    <Library Include="Deps\MemProcFS\Lib\leechcore.lib" />
-    <Library Include="Deps\MemProcFS\Lib\vmm.lib" />
+    <Library Include="Deps\DMALibrary\libs\leechcore.lib" />
+    <Library Include="Deps\DMALibrary\libs\vmm.lib" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
     <VCProjectVersion>18.0</VCProjectVersion>
@@ -109,12 +117,13 @@
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\Memory;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>Windows.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\libs;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
@@ -130,12 +139,13 @@
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\Memory;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>Windows.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\libs;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
@@ -149,12 +159,13 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\Memory;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>Windows.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\libs;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
@@ -170,12 +181,13 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\Memory;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <ForcedIncludeFiles>Windows.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\libs;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>

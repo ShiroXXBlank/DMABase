@@ -1,0 +1,206 @@
+[1mdiff --git a/DMABase.slnx b/DMABase.slnx[m
+[1mindex 3e8a024..209077e 100644[m
+[1m--- a/DMABase.slnx[m
+[1m+++ b/DMABase.slnx[m
+[36m@@ -3,5 +3,5 @@[m
+     <Platform Name="x64" />[m
+     <Platform Name="x86" />[m
+   </Configurations>[m
+[31m-  <Project Path="DMABase/DMABase.vcxproj" />[m
+[32m+[m[32m  <Project Path="DMABase/DMABase.vcxproj" Id="853cd539-f8e8-4e7d-8993-c3ab7323ba88" />[m
+ </Solution>[m
+[1mdiff --git a/DMABase/DMABase.vcxproj b/DMABase/DMABase.vcxproj[m
+[1mindex e29b8f5..bc3ca81 100644[m
+[1m--- a/DMABase/DMABase.vcxproj[m
+[1m+++ b/DMABase/DMABase.vcxproj[m
+[36m@@ -19,6 +19,12 @@[m
+     </ProjectConfiguration>[m
+   </ItemGroup>[m
+   <ItemGroup>[m
+[32m+[m[32m    <ClCompile Include="Deps\DMALibrary\DMALibrary.cpp" />[m
+[32m+[m[32m    <ClCompile Include="Deps\DMALibrary\Memory\InputManager.cpp" />[m
+[32m+[m[32m    <ClCompile Include="Deps\DMALibrary\Memory\Memory.cpp" />[m
+[32m+[m[32m    <ClCompile Include="Deps\DMALibrary\Memory\Registry.cpp" />[m
+[32m+[m[32m    <ClCompile Include="Deps\DMALibrary\Memory\Shellcode.cpp" />[m
+[32m+[m[32m    <ClCompile Include="Deps\DMALibrary\pch.cpp" />[m
+     <ClCompile Include="Deps\Imgui\backends\imgui_impl_dx11.cpp" />[m
+     <ClCompile Include="Deps\Imgui\backends\imgui_impl_win32.cpp" />[m
+     <ClCompile Include="Deps\Imgui\imgui.cpp" />[m
+[36m@@ -29,6 +35,15 @@[m
+     <ClCompile Include="Src\main.cpp" />[m
+   </ItemGroup>[m
+   <ItemGroup>[m
+[32m+[m[32m    <ClInclude Include="Deps\DMALibrary\framework.h" />[m
+[32m+[m[32m    <ClInclude Include="Deps\DMALibrary\libs\leechcore.h" />[m
+[32m+[m[32m    <ClInclude Include="Deps\DMALibrary\libs\vmmdll.h" />[m
+[32m+[m[32m    <ClInclude Include="Deps\DMALibrary\Memory\InputManager.h" />[m
+[32m+[m[32m    <ClInclude Include="Deps\DMALibrary\Memory\Memory.h" />[m
+[32m+[m[32m    <ClInclude Include="Deps\DMALibrary\Memory\Registry.h" />[m
+[32m+[m[32m    <ClInclude Include="Deps\DMALibrary\Memory\Shellcode.h" />[m
+[32m+[m[32m    <ClInclude Include="Deps\DMALibrary\nt\structs.h" />[m
+[32m+[m[32m    <ClInclude Include="Deps\DMALibrary\pch.h" />[m
+     <ClInclude Include="Deps\Imgui\backends\imgui_impl_dx11.h" />[m
+     <ClInclude Include="Deps\Imgui\backends\imgui_impl_win32.h" />[m
+     <ClInclude Include="Deps\Imgui\imconfig.h" />[m
+[36m@@ -38,17 +53,10 @@[m
+     <ClInclude Include="Deps\Imgui\imstb_textedit.h" />[m
+     <ClInclude Include="Deps\Imgui\imstb_truetype.h" />[m
+     <ClInclude Include="Deps\MAKCU\Makcu.hpp" />[m
+[31m-    <ClInclude Include="Deps\MemProcFS\Include\leechcore.h" />[m
+[31m-    <ClInclude Include="Deps\MemProcFS\Include\vmmdll.h" />[m
+   </ItemGroup>[m
+   <ItemGroup>[m
+[31m-    <None Include="Deps\MemProcFS\Bin\FTD3XX.dll" />[m
+[31m-    <None Include="Deps\MemProcFS\Bin\leechcore.dll" />[m
+[31m-    <None Include="Deps\MemProcFS\Bin\vmm.dll" />[m
+[31m-  </ItemGroup>[m
+[31m-  <ItemGroup>[m
+[31m-    <Library Include="Deps\MemProcFS\Lib\leechcore.lib" />[m
+[31m-    <Library Include="Deps\MemProcFS\Lib\vmm.lib" />[m
+[32m+[m[32m    <Library Include="Deps\DMALibrary\libs\leechcore.lib" />[m
+[32m+[m[32m    <Library Include="Deps\DMALibrary\libs\vmm.lib" />[m
+   </ItemGroup>[m
+   <PropertyGroup Label="Globals">[m
+     <VCProjectVersion>18.0</VCProjectVersion>[m
+[36m@@ -109,12 +117,13 @@[m
+       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>[m
+       <ConformanceMode>true</ConformanceMode>[m
+       <LanguageStandard>stdcpp20</LanguageStandard>[m
+[31m-      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>[m
+[32m+[m[32m      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\Memory;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>[m
+[32m+[m[32m      <ForcedIncludeFiles>Windows.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>[m
+     </ClCompile>[m
+     <Link>[m
+       <SubSystem>Console</SubSystem>[m
+       <GenerateDebugInformation>true</GenerateDebugInformation>[m
+[31m-      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>[m
+[32m+[m[32m      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\libs;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>[m
+       <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>[m
+     </Link>[m
+     <Manifest>[m
+[36m@@ -130,12 +139,13 @@[m
+       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>[m
+       <ConformanceMode>true</ConformanceMode>[m
+       <LanguageStandard>stdcpp20</LanguageStandard>[m
+[31m-      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>[m
+[32m+[m[32m      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\Memory;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>[m
+[32m+[m[32m      <ForcedIncludeFiles>Windows.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>[m
+     </ClCompile>[m
+     <Link>[m
+       <SubSystem>Console</SubSystem>[m
+       <GenerateDebugInformation>true</GenerateDebugInformation>[m
+[31m-      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>[m
+[32m+[m[32m      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\libs;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>[m
+       <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>[m
+     </Link>[m
+     <Manifest>[m
+[36m@@ -149,12 +159,13 @@[m
+       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>[m
+       <ConformanceMode>true</ConformanceMode>[m
+       <LanguageStandard>stdcpp20</LanguageStandard>[m
+[31m-      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>[m
+[32m+[m[32m      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\Memory;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>[m
+[32m+[m[32m      <ForcedIncludeFiles>Windows.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>[m
+     </ClCompile>[m
+     <Link>[m
+       <SubSystem>Console</SubSystem>[m
+       <GenerateDebugInformation>true</GenerateDebugInformation>[m
+[31m-      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>[m
+[32m+[m[32m      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\libs;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>[m
+       <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>[m
+     </Link>[m
+     <Manifest>[m
+[36m@@ -170,12 +181,13 @@[m
+       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>[m
+       <ConformanceMode>true</ConformanceMode>[m
+       <LanguageStandard>stdcpp20</LanguageStandard>[m
+[31m-      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>[m
+[32m+[m[32m      <AdditionalIncludeDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MAKCU;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui\backends;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\Imgui;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\Memory;C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>[m
+[32m+[m[32m      <ForcedIncludeFiles>Windows.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>[m
+     </ClCompile>[m
+     <Link>[m
+       <SubSystem>Console</SubSystem>[m
+       <GenerateDebugInformation>true</GenerateDebugInformation>[m
+[31m-      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\MemProcFS\Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>[m
+[32m+[m[32m      <AdditionalLibraryDirectories>C:\Users\holt\Desktop\Projects\DMABase\DMABase\Deps\DMALibrary\libs;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>[m
+       <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;%(AdditionalDependencies)</AdditionalDependencies>[m
+     </Link>[m
+     <Manifest>[m
+[1mdiff --git a/DMABase/DMABase.vcxproj.filters b/DMABase/DMABase.vcxproj.filters[m
+[1mindex 7661d71..9b391be 100644[m
+[1m--- a/DMABase/DMABase.vcxproj.filters[m
+[1m+++ b/DMABase/DMABase.vcxproj.filters[m
+[36m@@ -2,105 +2,42 @@[m
+ <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">[m
+   <ItemGroup>[m
+     <ClCompile Include="Src\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_allegro5.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_android.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_dx9.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_dx10.cpp" />[m
+     <ClCompile Include="Deps\Imgui\backends\imgui_impl_dx11.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_dx12.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_glfw.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_glut.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_null.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_opengl2.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_opengl3.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_qnx.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_sdl2.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_sdl3.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_sdlgpu3.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_sdlrenderer2.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_sdlrenderer3.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_vulkan.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\backends\imgui_impl_wgpu.cpp" />[m
+     <ClCompile Include="Deps\Imgui\backends\imgui_impl_win32.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_allegro5\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_android_opengl3\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_glfw_opengl2\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_glfw_opengl3\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_glfw_vulkan\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_glfw_wgpu\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_glut_opengl2\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_null\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_qnx_opengl3\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_qnx_vulkan\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_sdl2_directx11\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_sdl2_opengl2\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_sdl2_opengl3\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_sdl2_sdlrenderer2\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_sdl2_vulkan\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_sdl2_wgpu\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_sdl3_directx11\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_sdl3_opengl3\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_sdl3_sdlgpu3\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_sdl3_sdlrenderer3\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_sdl3_vulkan\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_sdl3_wgpu\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_win32_directx9\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_win32_directx10\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_win32_directx11\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_win32_directx12\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_win32_opengl3\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\example_win32_vulkan\main.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\examples\libs\usynergy\uSynergy.c" />[m
+[31m-    <ClCompile Include="Deps\Imgui\misc\cpp\imgui_stdlib.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\misc\fonts\binary_to_compressed_c.cpp" />[m
+[31m-    <ClCompile Include="Deps\Imgui\misc\freetype\imgui_freetype.cpp" />[m
+     <ClCompile Include="Deps\Imgui\imgui.cpp" />[m
+     <ClCompile Include="Deps\Imgui\imgui_draw.cpp" />[m
+     <ClCompile Include="Deps\Imgui\imgui_tables.cpp" />[m
+     <ClCompile Include="Deps\Imgui\imgui_widgets.cpp" />[m
+[32m+[m[32m    <ClCompile Include="Deps\DMALibrary\DMALibrary.cpp" />[m
+[32m+[m[32m    <ClCompile Include="Deps\DMALibrary\Memory\InputManager.cpp" />[m
+[32m+[m[32m    <ClCompile Include="Deps\DMALibrary\Memory\Memory.cpp" />[m
+[32m+[m[32m    <ClCompile Include="Deps\DMALibrary\Memory\Registry.cpp" />[m
+[32m+[m[32m    <ClCompile Include="Deps\DMALibrary\Memory\Shellcode.cpp" />[m
+[32m+[m[32m    <ClCompile Include="Deps\DMALibrary\pch.cpp" />[m
+[32m+[m[32m    <ClCompile Include="Deps\MAKCU\Makcu.cpp" />[m
+   </ItemGroup>[m
+   <ItemGroup>[m
+[31m-    <ClInclude Include="Deps\Imgui\backends\imgui_impl_allegro5.h" />[m
+[31m-    <ClInclude Include="Deps\Imgui\backends\imgui_impl_android.h" />[m
+[31m-    <ClInclude Include="Deps\Imgui\backends\imgui_impl_dx9.h" />[m
+[31m-    <ClInclude Include="Deps\Imgui\backends\imgui_impl_dx10.h" />[m
+     <ClInclude Include="Deps\Im

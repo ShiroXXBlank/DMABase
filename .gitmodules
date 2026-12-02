@@ -1,0 +1,3 @@
+[submodule "DMABase/Deps/DMALibrary"]
+	path = DMABase/Deps/DMALibrary
+	url = https://github.com/Metick/DMALibrary.git
